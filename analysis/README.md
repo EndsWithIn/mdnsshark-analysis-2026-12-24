@@ -1,10 +1,12 @@
 # mDNSShark capture analysis
 
 `mDNSShark-2026-12-24-082719.pcap` — RAW IP (linktype 101), 51 627 packets, 33.3 MB, 82.2 s.
-Stdlib-only Python; every script opens that file by name.
+Stdlib-only Python. Run any script with the project root as the working directory
+(`run` with `analysis/summary.py` etc.); each script looks for the pcap in the cwd first and
+falls back to its own folder (`analysis/`), so it works either way.
 
-*Sanity check:* `summary` should print `packets=51627  bytes=33330396  span=82.2s`
-(`arp-icmp` also prints `first packet epoch: 1798235798`). If either differs, the file changed.
+*Sanity check:* `summary.py` should print `packets=51627  bytes=33330396  span=82.2s`
+(`arp-icmp.py` also prints `first packet epoch: 1798235798`). If either differs, the file changed.
 
 **Hosts:** `192.168.1.46` / `fe80::1406:4ada:5a8f:fe8f` = the iPhone (`iPhone.local`);
 `192.168.1.246` = `localhost.local`, Samsung TV `LS03F_PM` + SmartThings hub + Thread BorderRouter + Spotify;
