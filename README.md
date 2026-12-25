@@ -36,3 +36,9 @@ sha256sum -c SHA256SUMS
 `SHA256SUMS` covers `mDNSShark-2026-12-24-082719.pcap` (`b947eb6f…255ec8`, 33,330,396 bytes) — the same
 file as `analysis/mDNSShark-2026-12-24-082719.pcap` and the asset on the `v0.1.0` release, so either copy
 verifies against it.
+
+## Release convention
+
+`v0.1.0` is published and its tag never moves. Any later change (scripts, docs, a new capture) goes into
+a new commit on `main` and ships as a new tag — `v0.1.1`, `v0.1.2`, … — with its own release. The capture
+and its checksum stay as they are; a changed capture gets its own file name and a new `SHA256SUMS` entry.
