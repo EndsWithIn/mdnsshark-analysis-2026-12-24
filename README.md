@@ -25,3 +25,14 @@ does not appear in the capture at all.
 | `analysis/iface-split.py` | iPhone Wi-Fi (37 × mDNS) vs tunnel `100.64.0.1` (443/80/5223/…, 285 destinations) |
 
 Full script notes are in [`analysis/README.md`](analysis/README.md).
+
+## Verify the capture
+
+```sh
+sha256sum -c SHA256SUMS
+# mDNSShark-2026-12-24-082719.pcap: OK
+```
+
+`SHA256SUMS` covers `mDNSShark-2026-12-24-082719.pcap` (`b947eb6f…255ec8`, 33,330,396 bytes) — the same
+file as `analysis/mDNSShark-2026-12-24-082719.pcap` and the asset on the `v0.1.0` release, so either copy
+verifies against it.
