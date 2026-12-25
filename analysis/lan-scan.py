@@ -1,7 +1,10 @@
 import struct
 from collections import Counter, defaultdict
 
+import os
 PATH = "mDNSShark-2026-12-24-082719.pcap"
+if not os.path.exists(PATH):
+    PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), PATH)
 data = open(PATH, "rb").read()
 endian, nano = ("<", False) if data[:4] == b"\xd4\xc3\xb2\xa1" else ("<", True)
 if data[:4] == b"\xa1\xb2\xc3\xd4":
